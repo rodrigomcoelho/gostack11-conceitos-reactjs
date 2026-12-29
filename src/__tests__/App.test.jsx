@@ -19,8 +19,6 @@ const actWait = async (amount = 0) => {
 
 describe("App component", () => {
   it("should be able to add new repository", async () => {
-    const { getByText, getByTestId } = render(<App />);
-
     apiMock.onGet("repositories").reply(200, []);
 
     apiMock.onPost("repositories").reply(200, {
@@ -29,6 +27,8 @@ describe("App component", () => {
       title: "Desafio ReactJS",
       techs: ["React", "Node.js"],
     });
+
+    const { getByText, getByTestId } = render(<App />);
 
     await actWait();
 
@@ -42,8 +42,6 @@ describe("App component", () => {
   });
 
   it("should be able to remove repository", async () => {
-    const { getByText, getByTestId } = render(<App />);
-
     apiMock.onGet("repositories").reply(200, [
       {
         id: "123",
@@ -55,12 +53,14 @@ describe("App component", () => {
 
     apiMock.onDelete("repositories/123").reply(204);
 
+    const { getByText, getByTestId } = render(<App />);
+
     await actWait();
 
     fireEvent.click(getByText("Remover"));
 
     await actWait();
 
-    expect(getByTestId("repository-list")).toBeEmpty();
+    expect(getByTestId("repository-list")).toBeEmptyDOMElement();
   });
 });
